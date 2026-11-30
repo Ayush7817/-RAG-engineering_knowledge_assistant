@@ -2,6 +2,7 @@ from langchain_community.document_loaders import DirectoryLoader,TextLoader
 from pathlib import Path
 
 def load_documents():
+    print("-"*10+"Loading Documents"+"-"*10)
     loader = DirectoryLoader(
         path="documents/langGraph",
         glob="*.md",
@@ -12,7 +13,10 @@ def load_documents():
     )
 
     documents = loader.load()
+    print("-"*10+"Loading Complete"+"-"*10)
 
+    print("-"*10+"Adding Meta Data"+"-"*10)
+    
     for doc in documents:
         source_path = doc.metadata.get(
             "source",
@@ -26,4 +30,5 @@ def load_documents():
         doc.metadata["category"] = (
             "langgraph"
         )
+    print("-"*10+"Meta Data Added"+"-"*10)
     return documents
